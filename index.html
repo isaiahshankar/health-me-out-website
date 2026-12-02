@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Health Me Out — local public health conversations, news updates, and interviews with experts in San Marcos, Texas.">
+  <meta name="theme-color" content="#f8f5ee">
+  <title>Health Me Out | Public Health, Out Loud</title>
+  <link rel="icon" href="/health-me-out-logo.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Health Me Out home">
+      <img src="/health-me-out-logo.png" alt="Health Me Out — 104.1 KZSM San Marcos">
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#episodes">Episodes</a>
+      <a href="#sources">Research &amp; Sources</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">104.1 FM KZSM · SAN MARCOS, TEXAS</p>
+        <h1>Good questions.<br><em>Better health.</em></h1>
+        <p class="intro">Join local comedian Isaiah Shankar for a fresh look at public health. Featuring news updates and interviews with local experts, we break down vital health topics through engaging conversation and humor.</p>
+        <p class="schedule">ON AIR TUESDAYS · 12–1 PM</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#listen">Listen to the show <span>↗</span></a>
+          <a class="text-link" href="#episodes">Explore episodes ↓</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="/health-me-out-logo.png" alt="Health Me Out podcast logo">
+        <div class="art-note">PUBLIC HEALTH<br>WITHOUT THE WHITE NOISE.</div>
+      </div>
+    </section>
+
+    <section class="listen-band" id="listen">
+      <div>
+        <p class="eyebrow light">YOUR PLATFORM. YOUR PLAY BUTTON.</p>
+        <h2>Listen wherever you get your podcasts.</h2>
+      </div>
+      <div class="platform-links">
+        <a href="https://open.spotify.com/search/Health%20Me%20Out" target="_blank" rel="noopener">Spotify ↗</a>
+        <a href="https://podcasts.apple.com/us/search?term=Health%20Me%20Out" target="_blank" rel="noopener">Apple Podcasts ↗</a>
+        <a href="https://music.amazon.com/search/Health%20Me%20Out" target="_blank" rel="noopener">Amazon Music ↗</a>
+        <a href="https://feeds.captivate.fm/health-me-out/" target="_blank" rel="noopener">RSS Feed ↗</a>
+      </div>
+      <p class="small-note">Platform links currently open a search for the show. We can replace these with the exact show pages once you share the directory links.</p>
+    </section>
+
+    <section class="section episodes-section" id="episodes">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE LISTENING ROOM</p><h2>Latest episodes</h2></div>
+        <p class="section-aside">New episodes are pulled from the Health Me Out Captivate feed.</p>
+      </div>
+      <div id="episodeStatus" class="status">Loading the latest episodes…</div>
+      <div id="episodesGrid" class="episode-grid" aria-live="polite"></div>
+      <div class="center"><a class="outline-button" href="https://feeds.captivate.fm/health-me-out/" target="_blank" rel="noopener">Open the podcast feed ↗</a></div>
+    </section>
+
+    <section class="sources-section" id="sources">
+      <div class="sources-intro">
+        <p class="eyebrow light">SHOW YOUR SOURCES</p>
+        <h2>Curiosity deserves receipts.</h2>
+        <p>Health information should be accessible, understandable, and open to scrutiny. Explore research and references connected to conversations on the show.</p>
+        <p class="sources-promise">We aim to link to original studies and trusted public health sources, and to make clear which episode each reference supports.</p>
+      </div>
+      <div class="sources-content">
+        <div class="section-heading compact">
+          <div><p class="eyebrow">GO DEEPER</p><h2>Research &amp; sources</h2></div>
+          <p class="section-aside">Browse references by episode or topic.</p>
+        </div>
+        <div class="source-controls">
+          <input id="sourceSearch" type="search" placeholder="Search topics, episodes, or sources…" aria-label="Search research sources">
+        </div>
+        <div id="sourcesList" class="source-list"></div>
+        <p class="editor-note">Sources are provided for education and further reading. They are not a substitute for individualized medical advice.</p>
+      </div>
+    </section>
+
+    <section class="about-section section" id="about">
+      <div class="about-mark">HMO<span>✳</span></div>
+      <div>
+        <p class="eyebrow">A LITTLE ABOUT THE SHOW</p>
+        <h2>Public health is everybody's business.</h2>
+        <p>Health Me Out brings public health conversations closer to home. Through news, interviews with local experts, and a healthy dose of humor, the show explores the issues that shape our health and our communities.</p>
+        <p>Broadcast Tuesdays from noon to 1 p.m. on 104.1 FM KZSM in San Marcos, Texas.</p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div><p class="eyebrow light">GET IN TOUCH</p><h2>Have a question, idea, or story?</h2><p>Reach out, suggest a topic, or get in touch about being a guest.</p></div>
+      <div class="contact-links">
+        <a href="https://www.instagram.com/health.meout/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://www.facebook.com/profile.php?id=61595445404430" target="_blank" rel="noopener">Facebook ↗</a>
+        <a href="tel:+15124136381">512-413-6381</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> Health Me Out</span><span>104.1 FM KZSM · San Marcos, Texas</span><a href="#home">Back to top ↑</a></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
