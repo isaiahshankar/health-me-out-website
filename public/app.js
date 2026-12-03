@@ -38,11 +38,64 @@ async function loadEpisodes() {
 function escapeHTML(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function escapeAttr(s=""){return escapeHTML(s);}
 let sourceItems=[];
-async function loadSources(){
-  try{
-    const r=await fetch("/sources.json"); sourceItems=await r.json();
+async function parseCSV(text) {
+  const rows = [];
+  let row = [], field = "", quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+
+    if (c === '"') {
+      if (quoted && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (c === "," && !quoted) {
+      row.push(field);
+      field = "";
+    } else if ((c === "\n" || c === "\r") && !quoted) {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+      if (c === "\r" && text[i + 1] === "\n") i++;
+    } else {
+      field += c;
+    }
+  }
+
+  if (field || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
+
+  const headers = rows.shift().map(h =>
+    h.replace(/^\uFEFF/, "").trim().toLowerCase()
+  );
+
+  return rows
+    .filter(row => row.some(cell => cell.trim()))
+    .map(row => Object.fromEntries(
+      headers.map((header, i) => [header, row[i] || ""])
+    ));
+}
+
+async function loadSources() {
+  try {
+    const r = await fetch("https://docs.google.com/spreadsheets/d/e/2PACX-1vSWSUYKVK8VuwcgrHcE_2kTLsfOIQ0toCTEEnb8ufQzYtKQCXialZxYntrdO5MnrICLR6OlW5aYr8N1/pub?gid=0&single=true&output=csv", {
+      cache: "no-store"
+    });
+
+    if (!r.ok) throw new Error("Sources unavailable");
+
+    sourceItems = parseCSV(await r.text());
     renderSources();
-  }catch(e){$("sourcesList").innerHTML='<p class="empty-sources">The source library is being prepared. Check back soon.</p>';}
+  } catch (e) {
+    console.error("Error loading sources:", e);
+    $("sourcesList").innerHTML = '<p class="empty-sources">The source library is temporarily unavailable. Check back soon.</p>';
+  }
 }
 function renderSources(){
   const q=$("sourceSearch").value.toLowerCase();
