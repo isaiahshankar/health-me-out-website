@@ -29,7 +29,7 @@ async function loadEpisodes() {
         <h3>${escapeHTML(ep.title)}</h3>
         <p>${escapeHTML(ep.description).slice(0,230)}${ep.description.length>230?"…":""}</p>
         ${ep.audio ? `<audio controls preload="none" src="${escapeAttr(ep.audio)}">Your browser does not support audio playback.</audio>` : ""}
-        ${ep.url ? `<a href="${escapeAttr(ep.url)}" target="_blank" rel="noopener">Episode details ↗</a>` : ""}
+        ${ep.url ? `<a href="${escapeAttr(ep.url)}" target="_blank" rel="noopener">Episode details</a>` : ""}
       </article>`).join("");
   } catch (e) {
     $("episodeStatus").textContent = "Episodes will appear here once the RSS connection is published. You can listen to the show using the platform links above.";
@@ -40,13 +40,9 @@ function escapeAttr(s=""){return escapeHTML(s);}
 let sourceItems=[];
 async function loadSources(){
   try{
-    const r=await fetch("/api/sources");
-    if (!r.ok) throw new Error("Source feed unavailable");
-    const items=await r.json();
-    if (!Array.isArray(items)) throw new Error("Invalid source feed");
-    sourceItems=items;
+    const r=await fetch("/sources.json"); sourceItems=await r.json();
     renderSources();
-  }catch(e){$("sourcesList").innerHTML='<p class="empty-sources">The source library is temporarily unavailable. Please check back soon.</p>';}
+  }catch(e){$("sourcesList").innerHTML='<p class="empty-sources">The source library is being prepared. Check back soon.</p>';}
 }
 function renderSources(){
   const q=$("sourceSearch").value.toLowerCase();
@@ -57,7 +53,7 @@ function renderSources(){
     <h3>${escapeHTML(s.title)}</h3>
     <p>${escapeHTML(s.claim||s.topic||"Supporting reference for a discussion on the show.")}</p>
     <p>${escapeHTML(s.publisher||"")}</p>
-    ${s.url?`<a href="${escapeAttr(s.url)}" target="_blank" rel="noopener">Read source ↗</a>`:""}
+    ${s.url?`<a href="${escapeAttr(s.url)}" target="_blank" rel="noopener">Read source</a>`:""}
   </article>`).join("");
 }
 $("sourceSearch").addEventListener("input",renderSources);
