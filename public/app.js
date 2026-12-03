@@ -91,6 +91,7 @@ async function loadSources() {
     if (!r.ok) throw new Error("Sources unavailable");
 
     sourceItems = parseCSV(await r.text());
+    console.log("Source data:", sourceItems, "Is array:", Array.isArray(sourceItems));
     renderSources();
   } catch (e) {
     console.error("Error loading sources:", e);
