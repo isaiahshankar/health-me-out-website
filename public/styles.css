@@ -9,3 +9,6 @@
 @media(max-width:760px){.site-header{padding:10px 5vw}.brand img{width:115px;height:68px}.menu-toggle{display:block}.site-header nav{display:none;position:absolute;z-index:5;top:85px;left:0;right:0;background:var(--paper);padding:20px 6vw;flex-direction:column;gap:16px;border-bottom:1px solid var(--line)}.site-header nav.open{display:flex}.hero{grid-template-columns:1fr;margin:0 auto 35px;padding-top:35px;gap:5px}.hero h1{font-size:4rem}.hero-art{min-height:230px}.art-note{right:4%;bottom:0}.listen-band{grid-template-columns:1fr;padding:40px 6vw}.small-note{grid-column:1}.section{padding:60px 6vw}.section-heading{display:block}.section-aside{margin-top:12px}.episode-grid{grid-template-columns:1fr}.sources-section{grid-template-columns:1fr;padding:55px 6vw;gap:30px}.about-section{grid-template-columns:1fr;gap:25px}.about-mark{font-size:6rem}.contact-section{padding:45px 6vw;display:block}.contact-links{margin-top:25px}.platform-links{grid-template-columns:1fr 1fr}footer{padding:20px 6vw}}
 
 .platform-links a{display:flex;align-items:center;gap:10px}.platform-links a svg{width:24px;height:24px;flex:0 0 24px}
+.site-header {
+  justify-content: flex-end;
+}
