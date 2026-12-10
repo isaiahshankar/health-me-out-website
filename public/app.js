@@ -214,8 +214,6 @@ async function loadSources() {
     sourceItems = await parseCSV(await response.text());
     const topics = [...new Set(sourceItems.map(item => sourceCategory(item.topic)))].sort((a,b) => a.localeCompare(b));
     $("sourceTopic").innerHTML = `<option value="">All topics</option>` + topics.map(topic => `<option value="${escapeAttr(topic)}">${escapeHTML(topic)}</option>`).join("");
-    const latest = sourceGroups(sourceItems)[0];
-    if (latest) expandedSourceEpisodes.add(sourceEpisodeId(latest));
     renderSources();
     openLinkedSourceEpisode();
   } catch (error) {
