@@ -243,12 +243,16 @@ async function copyEpisodeSourceLink(button) {
 $("sourceSearch").addEventListener("input", () => { visibleEpisodeCount = SOURCE_PAGE_SIZE; renderSources(); });
 $("sourceTopic").addEventListener("change", () => { visibleEpisodeCount = SOURCE_PAGE_SIZE; renderSources(); });
 $("sourceMore").addEventListener("click", () => { visibleEpisodeCount += SOURCE_PAGE_SIZE; renderSources(); });
-$("sourcesList").addEventListener("toggle", event => {
-  if (!event.target.matches("details.source-episode-group")) return;
-  if (event.target.open) expandedSourceEpisodes.add(event.target.id);
-  else expandedSourceEpisodes.delete(event.target.id);
-}, true);
 $("sourcesList").addEventListener("click", event => {
+  const summary = event.target.closest(".source-episode-summary");
+  if (summary) {
+    const details = summary.closest("details.source-episode-group");
+    if (details) {
+      if (!details.open) expandedSourceEpisodes.add(details.id);
+      else expandedSourceEpisodes.delete(details.id);
+    }
+    return;
+  }
   const shareButton = event.target.closest("[data-share-id]");
   if (shareButton) copyEpisodeSourceLink(shareButton);
 });
