@@ -255,4 +255,22 @@ $("sourcesList").addEventListener("click", event => {
   if (shareButton) copyEpisodeSourceLink(shareButton);
 });
 window.addEventListener("hashchange", openLinkedSourceEpisode);
-loadEpisodes(); loadSources();
+// Episode cards load above the sources section and can shift its position.
+const initialSourcesHash = window.location.hash === "#sources";
+let initialScrollInterrupted = false;
+if (initialSourcesHash) {
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+    window.addEventListener(event, () => { initialScrollInterrupted = true; }, { once: true, passive: true });
+  }
+}
+const episodesReady = loadEpisodes();
+loadSources();
+if (initialSourcesHash) {
+  Promise.all([episodesReady, document.fonts ? document.fonts.ready : Promise.resolve()]).then(() => {
+    requestAnimationFrame(() => {
+      if (!initialScrollInterrupted && window.location.hash === "#sources") {
+        $("sources").scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    });
+  });
+}
