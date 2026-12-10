@@ -74,9 +74,12 @@
           <p class="section-aside">Browse references by episode or topic.</p>
         </div>
         <div class="source-controls">
-          <input id="sourceSearch" type="search" placeholder="Search topics, episodes, or sources…" aria-label="Search research sources">
+          <input id="sourceSearch" type="search" placeholder="Search episodes, topics, titles, or publishers…" aria-label="Search research sources">
+          <select id="sourceTopic" aria-label="Filter sources by topic"><option value="">All topics</option></select>
         </div>
+        <p id="sourceResults" class="source-results" role="status" aria-live="polite">Loading research and sources…</p>
         <div id="sourcesList" class="source-list"></div>
+        <div class="source-pagination"><button type="button" id="sourceMore" class="source-more" hidden>Load older episodes</button></div>
         <p class="editor-note">Sources are provided for education and further reading. They are not a substitute for individualized medical advice.</p>
       </div>
     </section>
