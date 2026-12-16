@@ -215,12 +215,14 @@ async function loadSources() {
     const topics = [...new Set(sourceItems.map(item => sourceCategory(item.topic)))].sort((a,b) => a.localeCompare(b));
     $("sourceTopic").innerHTML = `<option value="">All topics</option>` + topics.map(topic => `<option value="${escapeAttr(topic)}">${escapeHTML(topic)}</option>`).join("");
     renderSources();
+    renderHelpResources();
     openLinkedSourceEpisode();
   } catch (error) {
     console.error("Error loading sources:", error);
     $("sourceResults").textContent = "";
     $("sourcesList").innerHTML = '<p class="empty-sources">The source library is temporarily unavailable. Check back soon.</p>';
     $("sourceMore").hidden = true;
+    if ($("helpStatus")) $("helpStatus").textContent = "The resource directory is temporarily unavailable. Please try again later.";
   }
 }
 
@@ -256,7 +258,8 @@ $("sourcesList").addEventListener("click", event => {
 });
 window.addEventListener("hashchange", openLinkedSourceEpisode);
 // Episode cards load above the sources section and can shift its position.
-const initialSourcesHash = window.location.hash === "#sources";
+const initialSourcesHash = ["#sources", "#resources"].includes(window.location.hash);
+const initialSectionHash = window.location.hash;
 let initialScrollInterrupted = false;
 if (initialSourcesHash) {
   for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
@@ -268,9 +271,21 @@ loadSources();
 if (initialSourcesHash) {
   Promise.all([episodesReady, document.fonts ? document.fonts.ready : Promise.resolve()]).then(() => {
     requestAnimationFrame(() => {
-      if (!initialScrollInterrupted && window.location.hash === "#sources") {
-        $("sources").scrollIntoView({ block: "start", behavior: "instant" });
+      if (!initialScrollInterrupted && window.location.hash === initialSectionHash) {
+        $(initialSectionHash.slice(1)).scrollIntoView({ block: "start", behavior: "instant" });
       }
     });
   });
+}
+
+function renderHelpResources() {
+  if (!$("helpList")) return;
+  const seen = new Set();
+  const items = sourceItems.filter(item => {
+    const url = sourceValidUrl(item.url);
+    if (sourceCategory(item.topic).toLowerCase() !== "community resources & assistance" || !url || seen.has(url)) return false;
+    seen.add(url); return true;
+  });
+  $("helpStatus").textContent = items.length ? "" : "No assistance resources are listed yet.";
+  $("helpList").innerHTML = items.map(item => `<article class="episode-card"><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.claim)}</p><p>${escapeHTML(item.publisher)}</p><a href="${escapeAttr(sourceValidUrl(item.url))}" target="_blank" rel="noopener noreferrer">Visit resource ↗</a></article>`).join("");
 }
